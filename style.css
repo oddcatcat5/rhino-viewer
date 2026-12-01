@@ -1,0 +1,86 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  background: #e9ebee; color: #1f2937;
+  display: flex; flex-direction: column;
+  -webkit-tap-highlight-color: transparent; user-select: none;
+}
+header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background: #1f2937; color: #fff;
+}
+.title { display: flex; flex-direction: column; min-width: 0; }
+.title strong { font-size: 17px; }
+#fileName { font-size: 12px; color: #9ca3af; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.muted { color: #6b7280; }
+.small { font-size: 12px; }
+.btn, button {
+  font: inherit; border: 0; border-radius: 10px; cursor: pointer;
+  padding: 9px 14px; background: #fff; color: #1f2937; font-size: 14px; white-space: nowrap;
+}
+header .btn { margin-left: auto; }
+header .btn + .btn { margin-left: 0; }
+#btnInstall { background: #374151; color: #fff; }
+#installGuide { position: fixed; inset: 0; background: rgba(17,24,39,.55); z-index: 50; display: flex; align-items: flex-end; }
+#installGuide[hidden] { display: none; }
+#installGuide .sheet { background: #fff; width: 100%; border-radius: 18px 18px 0 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; line-height: 1.6; font-size: 15px; }
+#installGuide .sheet > b { font-size: 18px; }
+#installGuide .ic { display: inline-block; padding: 0 6px; border: 1px solid #d1d5db; border-radius: 6px; }
+#installGuide .sheet button { margin-top: 6px; }
+.btn.primary { background: #3b82f6; color: #fff; font-weight: 600; }
+#viewport { position: relative; flex: 1; min-height: 0; touch-action: none; }
+#viewport canvas { display: block; width: 100%; height: 100%; }
+#empty {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 10px; padding: 24px; pointer-events: none; line-height: 1.5;
+}
+#empty .big { font-size: 64px; }
+.has-model #empty { display: none; }
+#toolbar {
+  display: flex; gap: 5px; overflow-x: auto; padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  background: #fff; border-top: 1px solid #d1d5db; scrollbar-width: none;
+}
+#toolbar::-webkit-scrollbar { display: none; }
+#toolbar button { background: #f3f4f6; flex: 1 0 auto; padding: 9px 10px; font-size: 13px; }
+#toolbar button.on { background: #3b82f6; color: #fff; }
+body:not(.has-model) #toolbar { opacity: .5; pointer-events: none; }
+#panel {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 85vw);
+  background: #fff; box-shadow: -4px 0 20px rgba(0,0,0,.15);
+  transform: translateX(105%); transition: transform .25s;
+  display: flex; flex-direction: column; padding: calc(12px + env(safe-area-inset-top)) 12px 12px; gap: 10px; z-index: 10;
+}
+.panel-open #panel { transform: none; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; }
+.panel-head button { background: #f3f4f6; padding: 6px 10px; }
+#layerList { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.layer { display: flex; align-items: center; gap: 8px; padding: 8px 6px; border-radius: 8px; font-size: 14px; }
+.layer:active { background: #f3f4f6; }
+.layer input { width: 18px; height: 18px; }
+.swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #0003; flex: none; }
+.lname { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.count { color: #9ca3af; font-size: 12px; }
+.opts { display: flex; gap: 16px; font-size: 14px; border-top: 1px solid #e5e7eb; padding-top: 10px; }
+.opts input { margin-right: 4px; }
+.warn { color: #b45309; }
+#loading {
+  position: fixed; inset: 0; background: rgba(17,24,39,.55); color: #fff; z-index: 20;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+}
+#loading[hidden] { display: none; }
+.spinner { width: 42px; height: 42px; border: 4px solid #fff4; border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#toast {
+  position: fixed; left: 50%; bottom: 80px; transform: translate(-50%, 20px); opacity: 0;
+  background: #111827; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px;
+  max-width: 90vw; text-align: center; transition: .25s; pointer-events: none; z-index: 30;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+#toast.warn { background: #92400e; }
+#dropHint {
+  position: fixed; inset: 12px; border: 3px dashed #3b82f6; border-radius: 16px; background: #3b82f620;
+  display: none; align-items: center; justify-content: center; font-size: 20px; color: #1d4ed8; z-index: 40; pointer-events: none;
+}
+.drag #dropHint { display: flex; }

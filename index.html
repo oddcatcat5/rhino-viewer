@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <!-- 개인정보 보호: 외부 서버로의 모든 전송 차단, 검색엔진 노출 차단, 방문 기록(리퍼러) 미전송 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'unsafe-eval' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1f2937">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>3DM 뷰어 — Rhino 파일 보기</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="title">
+      <strong>3DM 뷰어</strong>
+      <span id="fileName" class="muted">파일을 열어주세요</span>
+    </div>
+    <button id="btnInstall" class="btn" hidden>📲 설치</button>
+    <label class="btn primary">
+      📂 열기
+      <input id="fileInput" type="file" hidden>
+    </label>
+  </header>
+
+  <main id="viewport">
+    <div id="empty">
+      <div class="big">🦏</div>
+      <p><b>Rhino(.3dm) 파일</b>을 열어보세요</p>
+      <p class="muted">위의 <b>📂 열기</b>를 눌러 휴대폰·드라이브·카카오톡 받은 파일에서 선택<br>(PC에서는 끌어다 놓기도 돼요)</p>
+      <p class="muted small">한 손가락: 회전 · 두 손가락: 확대/이동</p>
+    </div>
+  </main>
+
+  <nav id="toolbar">
+    <button data-view="persp">투시</button>
+    <button data-view="top">위</button>
+    <button data-view="front">정면</button>
+    <button data-view="right">우측</button>
+    <button id="btnFit" title="전체 보기">⤢ 맞춤</button>
+    <button id="btnWire">와이어</button>
+    <button id="btnLayers">레이어</button>
+  </nav>
+
+  <aside id="panel">
+    <div class="panel-head">
+      <b>레이어</b>
+      <button id="btnClosePanel" aria-label="닫기">✕</button>
+    </div>
+    <div id="layerList"></div>
+    <div class="opts">
+      <label><input id="gridToggle" type="checkbox" checked> 그리드</label>
+      <label><input id="bgToggle" type="checkbox"> 어두운 배경</label>
+    </div>
+    <p id="info" class="muted small"></p>
+  </aside>
+
+  <div id="installGuide" hidden>
+    <div class="sheet">
+      <b>홈 화면에 앱 설치하기</b>
+      <div id="guideIos">
+        <p>① 아래쪽(또는 위쪽) <b>공유 버튼 <span class="ic">⬆︎</span></b>을 누르고</p>
+        <p>② <b>“홈 화면에 추가”</b>를 선택한 뒤 <b>추가</b>를 누르세요.</p>
+        <p class="muted small">※ iPhone은 반드시 <b>Safari</b>로 열어야 해요.</p>
+      </div>
+      <div id="guideAndroid">
+        <p>① 오른쪽 위 <b>⋮ 메뉴</b>를 누르고</p>
+        <p>② <b>“앱 설치”</b> 또는 <b>“홈 화면에 추가”</b>를 선택하세요.</p>
+        <p class="muted small">※ 삼성 인터넷은 주소창 옆 <b>⬇︎ 아이콘</b> 또는 메뉴 → “현재 페이지 추가 → 홈 화면”.</p>
+      </div>
+      <button id="btnGuideClose" class="btn primary">확인</button>
+    </div>
+  </div>
+
+  <div id="loading" hidden><div class="spinner"></div><p id="loadingMsg"></p></div>
+  <div id="toast"></div>
+  <div id="dropHint">여기에 .3dm 파일을 놓으세요</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
