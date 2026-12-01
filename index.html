@@ -29,6 +29,11 @@
     </label>
   </header>
 
+  <div id="inAppBar" hidden>
+    <span>⚠️ 카카오톡 등 <b>앱 안에서 열린 화면</b>에서는 설치가 안 돼요.</span>
+    <button id="btnOpenBrowser" class="btn primary">브라우저로 열기</button>
+  </div>
+
   <main id="viewport">
     <div id="empty">
       <div class="big">🦏</div>
@@ -72,7 +77,8 @@
       <div id="guideAndroid">
         <p>① 오른쪽 위 <b>⋮ 메뉴</b>를 누르고</p>
         <p>② <b>“앱 설치”</b> 또는 <b>“홈 화면에 추가”</b>를 선택하세요.</p>
-        <p class="muted small">※ 삼성 인터넷은 주소창 옆 <b>⬇︎ 아이콘</b> 또는 메뉴 → “현재 페이지 추가 → 홈 화면”.</p>
+        <p class="muted small">※ 삼성 인터넷: 아래 <b>≡ 메뉴</b> → “현재 페이지 추가” → <b>“홈 화면”</b>.</p>
+        <p class="muted small">※ 설치했는데 홈 화면에 안 보이면 <b>앱스 화면(위로 쓸어올린 앱 목록)</b>에서 “3DM 뷰어”를 찾아 <b>길게 눌러 → 홈 화면에 추가</b>하세요.</p>
       </div>
       <button id="btnGuideClose" class="btn primary">확인</button>
     </div>

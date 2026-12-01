@@ -84,3 +84,6 @@ body:not(.has-model) #toolbar { opacity: .5; pointer-events: none; }
   display: none; align-items: center; justify-content: center; font-size: 20px; color: #1d4ed8; z-index: 40; pointer-events: none;
 }
 .drag #dropHint { display: flex; }
+#inAppBar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #fef3c7; color: #78350f; font-size: 13px; line-height: 1.4; }
+#inAppBar[hidden] { display: none; }
+#inAppBar span { flex: 1; }
