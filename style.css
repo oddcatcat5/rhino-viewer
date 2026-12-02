@@ -62,7 +62,7 @@ body:not(.has-model) #toolbar { opacity: .5; pointer-events: none; }
 .swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #0003; flex: none; }
 .lname { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .count { color: #9ca3af; font-size: 12px; }
-.opts { display: flex; gap: 16px; font-size: 14px; border-top: 1px solid #e5e7eb; padding-top: 10px; }
+.opts { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 14px; border-top: 1px solid #e5e7eb; padding-top: 10px; }
 .opts input { margin-right: 4px; }
 .warn { color: #b45309; }
 #loading {
@@ -87,3 +87,4 @@ body:not(.has-model) #toolbar { opacity: .5; pointer-events: none; }
 #inAppBar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #fef3c7; color: #78350f; font-size: 13px; line-height: 1.4; }
 #inAppBar[hidden] { display: none; }
 #inAppBar span { flex: 1; }
+#edgeOnlyWrap[hidden] { display: none; }

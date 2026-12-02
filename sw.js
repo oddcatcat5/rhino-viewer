@@ -1,5 +1,5 @@
 // 앱 파일을 캐시해 오프라인에서도 열리게 함
-const CACHE = '3dm-viewer-v5';
+const CACHE = '3dm-viewer-v6';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'lib/rhino3dm.js', 'lib/rhino3dm.wasm',
   'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => {
